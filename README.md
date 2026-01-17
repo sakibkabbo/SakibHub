@@ -1,0 +1,1 @@
+My Personal Webpage. To be built with Java Spring in the backend, typescript/react frontend and postgresql for persistence. Development ongoing. This will be one of my first solo full stack projects. End goal is deployment with docker configs to a host website. 
