@@ -26,4 +26,9 @@ public class HomePageNoteController {
     public void postNewHomePageNote(@RequestBody HomePageNote homePageNote) {
         homePageNoteService.addNewHomePageNote(homePageNote);
     }
+
+    @DeleteMapping(path = "{homePageNoteId}")
+    public void deleteHomePageNoteById(@PathVariable("homePageNoteId") Long id) {
+        homePageNoteService.deleteHomePageNote(id);
+    }
 }
