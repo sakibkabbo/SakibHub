@@ -12,7 +12,15 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleDuplicateHomePageNote(DuplicateHomePageNoteException ex) {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
         problem.setTitle("Duplicate HomePageNote");
-        problem.setDetail("A note with the same author and message already exists.");
+        problem.setDetail(ex.getMessage());
+        return problem;
+    }
+
+    @ExceptionHandler(MissingHomePageNoteException.class)
+    public ProblemDetail handleMissingHomePageNote(MissingHomePageNoteException ex) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        problem.setTitle("Missing HomePageNote");
+        problem.setDetail(ex.getMessage());
         return problem;
     }
 
